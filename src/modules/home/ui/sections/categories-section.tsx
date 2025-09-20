@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import { ErrorBoundary } from 'react-error-boundary';
 
 import { FilterCarousel } from '@/components/filter-carousel';
+import { absoluteUrl } from '@/lib/utils';
 import { trpc } from '@/trpc/client';
 
 const CategoriesSkeleton = () => {
@@ -36,7 +37,7 @@ const CategoriesSectionSuspense = ({ categoryId }: CategoriesSectionProps) => {
 	}));
 
 	const onSelect = (value: string | null) => {
-		const url = new URL(window.location.href);
+		const url = new URL(absoluteUrl(''));
 
 		if (value) {
 			url.searchParams.set('categoryId', value);
